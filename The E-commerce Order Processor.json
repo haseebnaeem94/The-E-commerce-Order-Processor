@@ -1,0 +1,420 @@
+{
+  "name": "The E-commerce Order Processor",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Starlux Digital Electronics",
+        "formDescription": "Order booking form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Address"
+            },
+            {
+              "fieldLabel": "contact number",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "your order",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Mobile Phones"
+                  },
+                  {
+                    "option": "Laptops"
+                  },
+                  {
+                    "option": "Smart watches"
+                  },
+                  {
+                    "option": "ear buds"
+                  },
+                  {
+                    "option": "mobile cover"
+                  },
+                  {
+                    "option": "iphone"
+                  },
+                  {
+                    "option": "gaming laptop"
+                  },
+                  {
+                    "option": "smart camera "
+                  },
+                  {
+                    "option": "digital speaker"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Any remarks",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -208,
+        -80
+      ],
+      "id": "90763954-56dc-4e5c-a21f-d8552710c612",
+      "name": "order booking form",
+      "webhookId": "65d35ff2-79a0-4490-9bd2-7198f03ad771"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json }}",
+        "options": {
+          "systemMessage": "You are an ecommerce store order processor AI Agent, your task is to process the order booked by the customer by using order booking form. You have to check the inventory by using Google sheet tool (Inventory check list). you have to check the quantity of items if the quantity is insufficient that is less than 5 send an email to the inventory manager using Gmail tool (inventory issue) about the stock issue, and tell him to immediately increase the stock before the critical shortage. If the stock is greater than 5 then no need to send email to inventory manager.\nWhen the customer book an order by using order booking form you have to add his all the details in the Google sheet tool (order booking details). \nAfter booking the order successfully you also have to send the confirmation email to the customer by getting his details from order booking form, using the Gmail tool (order booking confirmation)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "424928b2-a335-47f1-bb85-02067d919d22",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        128
+      ],
+      "id": "2ad829fe-25fc-40fa-8843-9b52440d3598",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "BAz9v743ErqrgpYf",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BhddydUNRjzJ1KdyahCn-tH72Ilj9xEIvQV6iW5KLOo",
+          "mode": "list",
+          "cachedResultName": "Inventory check list",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BhddydUNRjzJ1KdyahCn-tH72Ilj9xEIvQV6iW5KLOo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BhddydUNRjzJ1KdyahCn-tH72Ilj9xEIvQV6iW5KLOo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -48
+      ],
+      "id": "f9c3a4cc-66d1-4249-bcac-31519a357d5e",
+      "name": "Inventory check list",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5dmd0Cg9qRLkPYa8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "engrhaseebarain94@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        176
+      ],
+      "id": "e905ca26-ee4b-4f09-a9f5-563784f341be",
+      "name": "inventory issue",
+      "webhookId": "75819fa8-6f14-4c07-9f2c-0228554b6380",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GE6g2T9QWGG2SH19",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "104VYGUZ8In-WkRhS645RPSTnmBgnLgdW1JN8WCsocRA",
+          "mode": "list",
+          "cachedResultName": "order details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/104VYGUZ8In-WkRhS645RPSTnmBgnLgdW1JN8WCsocRA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/104VYGUZ8In-WkRhS645RPSTnmBgnLgdW1JN8WCsocRA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        224
+      ],
+      "id": "a0e84e1d-8657-4d94-b539-fc92538a34bd",
+      "name": "order booking details",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5dmd0Cg9qRLkPYa8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        240
+      ],
+      "id": "b289b3ee-a9c1-409e-9bee-a455ba3efbe4",
+      "name": "order booking confirmation",
+      "webhookId": "9230931a-7d04-4317-b751-3ea94737ba20",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GE6g2T9QWGG2SH19",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Customer order booking form\n",
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -112
+      ],
+      "id": "17fb1f4e-9e2b-4e59-b239-42f1291dd8c1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "AI Agent will analyze the order of the customer and check the inventory in Inventory checklist if the stock is satisfactory if successfully book an order and send an confirmation email to customer, if the stock is short it will book an order as well as send an alert email to Inventory manager to manage the inventory as stock is short.",
+        "height": 272,
+        "width": 518
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -192
+      ],
+      "id": "39cb9880-1539-49ed-8fa8-31d22c858361",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Gmail tool will send an alert email to inventory manager to increase the stock.",
+        "height": 256,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        144
+      ],
+      "id": "6eb7caee-073e-45b1-a4c3-eb4ca946e39a",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Gmail tool will sent a confirmation email to customer for the successful booking of an order.",
+        "height": 224,
+        "width": 304
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        224,
+        176
+      ],
+      "id": "24f83e1c-0279-43b4-b906-0296e883c2de",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Google sheet tool will record the order booking details of the customer.\n",
+        "height": 240,
+        "width": 432
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        544,
+        176
+      ],
+      "id": "e717b7c0-94b1-4230-b801-ab656944d418",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "Inventory checklist of the store",
+        "height": 176,
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -80
+      ],
+      "id": "eb1e7d8b-d02c-4cf8-b521-155c5c53d89f",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "order booking form": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inventory check list": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "inventory issue": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "order booking details": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "order booking confirmation": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "3a98ce4a-7b94-4c6a-9e94-d2094fe8ff7e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b0723f397340e5d69f76dcc389051ceafee9cdfe2c17a064a66cb91a920cfd93"
+  },
+  "id": "Gb9OtfmMF-9LBpQELyLAj",
+  "tags": []
+}
